@@ -1,6 +1,6 @@
 [Setup]
 AppName=Win10 Liquid Glass 64
-AppVersion=0.2.0
+AppVersion=0.2.1
 DefaultDirName={autopf}\Win10LiquidGlass64
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
@@ -11,7 +11,7 @@ SolidCompression=yes
 DisableProgramGroupPage=yes
 
 [Files]
-Source: "..\publish\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "..\publish\Win10LiquidGlass.exe"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\src\scripts\apply-profile.ps1"; DestDir: "{app}\scripts"; Flags: ignoreversion
 Source: "..\src\scripts\restore-stock.ps1"; DestDir: "{app}\scripts"; Flags: ignoreversion
 Source: "..\presets\*.json"; DestDir: "{app}\presets"; Flags: ignoreversion

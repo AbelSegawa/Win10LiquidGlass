@@ -1,0 +1,15 @@
+{
+  "id": "macos-tahoe",
+  "displayName": "macOS Tahoe Light",
+  "description": "Bright frosted macOS-inspired look with light chrome and smooth window transitions.",
+  "enableTransparency": true,
+  "appsUseLightTheme": true,
+  "systemUsesLightTheme": true,
+  "disableWindowAnimations": false,
+  "taskbarBlur": "acrylic",
+  "accentColorHex": "#007AFF",
+  "accentColorDword": 16742912,
+  "colorPrevalence": false,
+  "showAccentOnTitleBars": false,
+  "wallpaperRelativePath": ""
+}

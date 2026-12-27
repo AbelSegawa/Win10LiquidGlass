@@ -1,4 +1,4 @@
-name: Build Win10 Liquid Glass 64
+name: Build Win10 Liquid Glass 64 (Standalone)
 
 on:
   workflow_dispatch:
@@ -30,10 +30,17 @@ jobs:
             )
           }
 
-      - name: Publish x64 WPF launcher
+      - name: Publish self-contained x64 WPF launcher
         shell: pwsh
         run: |
-          dotnet publish .\src\launcher\Win10LiquidGlass.csproj -c Release -r win-x64 --no-self-contained -o .\publish
+          dotnet publish .\src\launcher\Win10LiquidGlass.csproj `
+            -c Release `
+            -r win-x64 `
+            --self-contained true `
+            -p:PublishSingleFile=true `
+            -p:IncludeNativeLibrariesForSelfExtract=true `
+            -p:EnableCompressionInSingleFile=true `
+            -o .\publish
 
       - name: Install Inno Setup
         shell: pwsh
@@ -63,7 +70,7 @@ jobs:
       - name: Upload workflow artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: win10-liquid-glass-64-exe
+          name: win10-liquid-glass-64-standalone
           path: artifacts/*
 
       - name: Publish GitHub Release on tag

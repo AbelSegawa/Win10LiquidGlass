@@ -1,0 +1,75 @@
+name: Build Win10 Liquid Glass 64
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  build-x64:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Validate JSON presets and PowerShell scripts
+        shell: pwsh
+        run: |
+          Get-ChildItem .\presets\*.json | ForEach-Object {
+            Get-Content $_.FullName -Raw | ConvertFrom-Json | Out-Null
+          }
+          foreach ($s in @(".\src\scripts\apply-profile.ps1", ".\src\scripts\restore-stock.ps1")) {
+            $null = [System.Management.Automation.Language.Parser]::ParseFile(
+              (Resolve-Path $s), [ref]$null, [ref]$null
+            )
+          }
+
+      - name: Publish x64 WPF launcher
+        shell: pwsh
+        run: |
+          dotnet publish .\src\launcher\Win10LiquidGlass.csproj -c Release -r win-x64 --no-self-contained -o .\publish
+
+      - name: Install Inno Setup
+        shell: pwsh
+        run: |
+          winget install --id JRSoftware.InnoSetup --exact --silent --accept-package-agreements --accept-source-agreements
+
+      - name: Build 64-bit Setup EXE
+        shell: pwsh
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) {
+            $iscc = (Get-Command ISCC.exe -ErrorAction Stop).Source
+          }
+          & $iscc .\installer\setup.iss
+
+      - name: Generate SHA256SUMS.txt
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path .\artifacts | Out-Null
+          Copy-Item .\dist\Win10LiquidGlass64-Setup.exe .\artifacts\
+          Push-Location .\artifacts
+          Get-FileHash .\Win10LiquidGlass64-Setup.exe -Algorithm SHA256 |
+            ForEach-Object { "$($_.Hash.ToLower())  $($_.Path | Split-Path -Leaf)" } |
+            Out-File -Encoding ascii .\SHA256SUMS.txt
+          Pop-Location
+
+      - name: Upload workflow artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: win10-liquid-glass-64-exe
+          path: artifacts/*
+
+      - name: Publish GitHub Release on tag
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            artifacts/Win10LiquidGlass64-Setup.exe
+            artifacts/SHA256SUMS.txt

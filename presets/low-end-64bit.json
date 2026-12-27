@@ -1,0 +1,15 @@
+{
+  "id": "low-end-64bit",
+  "displayName": "Low-End 64-Bit (Fast)",
+  "description": "Keeps lightweight transparency, disables window animations, minimal GPU overhead.",
+  "enableTransparency": true,
+  "appsUseLightTheme": false,
+  "systemUsesLightTheme": false,
+  "disableWindowAnimations": true,
+  "taskbarBlur": "static",
+  "accentColorHex": "#2C2C2E",
+  "accentColorDword": 3025964,
+  "colorPrevalence": true,
+  "showAccentOnTitleBars": false,
+  "wallpaperRelativePath": ""
+}

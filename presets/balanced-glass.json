@@ -1,0 +1,15 @@
+{
+  "id": "balanced-glass",
+  "displayName": "Balanced Glass",
+  "description": "Translucent taskbar and Start menu with smooth native animations.",
+  "enableTransparency": true,
+  "appsUseLightTheme": false,
+  "systemUsesLightTheme": false,
+  "disableWindowAnimations": false,
+  "taskbarBlur": "acrylic",
+  "accentColorHex": "#0A84FF",
+  "accentColorDword": 16745482,
+  "colorPrevalence": true,
+  "showAccentOnTitleBars": true,
+  "wallpaperRelativePath": ""
+}

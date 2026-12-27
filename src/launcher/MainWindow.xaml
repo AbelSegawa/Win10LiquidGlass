@@ -1,0 +1,105 @@
+<Window x:Class="Win10LiquidGlass.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Win10 Liquid Glass 64"
+        Height="560" Width="760"
+        WindowStartupLocation="CenterScreen"
+        Background="#14151A"
+        Foreground="#F5F5F7"
+        FontFamily="Segoe UI">
+
+    <Grid Margin="22">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Background="#1E2028" BorderBrush="#333642" BorderThickness="1" CornerRadius="14" Padding="18,14" Margin="0,0,0,16">
+            <StackPanel>
+                <TextBlock Text="Win10 Liquid Glass 64" FontSize="22" FontWeight="SemiBold" Foreground="#FFFFFF"/>
+                <TextBlock Text="Switch macOS-inspired transparency &amp; performance profiles safely on Windows 10 x64."
+                           FontSize="12.5" Foreground="#A1A6B3" Margin="0,4,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Preset Cards -->
+        <Grid Grid.Row="1" Margin="0,0,0,16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Card 1 -->
+            <Border Grid.Column="0" Background="#1C1E26" BorderBrush="#3A3E4B" BorderThickness="1" CornerRadius="14" Padding="16" Margin="0,0,10,0">
+                <DockPanel LastChildFill="True">
+                    <Button DockPanel.Dock="Bottom" Content="Apply Low-End" Background="#2563EB" BorderBrush="#3B82F6"
+                            Click="ApplyLowEnd_Click"/>
+                    <StackPanel>
+                        <TextBlock Text="Low-End 64-Bit" FontSize="15" FontWeight="SemiBold"/>
+                        <TextBlock Text="Fast Mode" FontSize="11.5" Foreground="#60A5FA" Margin="0,2,0,10"/>
+                        <TextBlock Text="Lightweight transparency with window animations turned off for smooth FPS on weak GPUs."
+                                   TextWrapping="Wrap" FontSize="12.5" Foreground="#B4B8C4"/>
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+
+            <!-- Card 2 -->
+            <Border Grid.Column="1" Background="#1C1E26" BorderBrush="#3A3E4B" BorderThickness="1" CornerRadius="14" Padding="16" Margin="5,0,5,0">
+                <DockPanel LastChildFill="True">
+                    <Button DockPanel.Dock="Bottom" Content="Apply Balanced" Click="ApplyBalanced_Click"/>
+                    <StackPanel>
+                        <TextBlock Text="Balanced Glass" FontSize="15" FontWeight="SemiBold"/>
+                        <TextBlock Text="Dark Frosted" FontSize="11.5" Foreground="#34D399" Margin="0,2,0,10"/>
+                        <TextBlock Text="Dark macOS-style accent chrome, acrylic taskbar hints, and native smooth transitions."
+                                   TextWrapping="Wrap" FontSize="12.5" Foreground="#B4B8C4"/>
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+
+            <!-- Card 3 -->
+            <Border Grid.Column="2" Background="#1C1E26" BorderBrush="#3A3E4B" BorderThickness="1" CornerRadius="14" Padding="16" Margin="10,0,0,0">
+                <DockPanel LastChildFill="True">
+                    <Button DockPanel.Dock="Bottom" Content="Apply Tahoe Light" Click="ApplyTahoe_Click"/>
+                    <StackPanel>
+                        <TextBlock Text="macOS Tahoe Light" FontSize="15" FontWeight="SemiBold"/>
+                        <TextBlock Text="Light Frosted" FontSize="11.5" Foreground="#FBBF24" Margin="0,2,0,10"/>
+                        <TextBlock Text="Bright translucent app surfaces, clean blue accent, and smooth window animations."
+                                   TextWrapping="Wrap" FontSize="12.5" Foreground="#B4B8C4"/>
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+        </Grid>
+
+        <!-- Options Bar -->
+        <Border Grid.Row="2" Background="#1A1C23" BorderBrush="#2E313D" BorderThickness="1" CornerRadius="12" Padding="14,10" Margin="0,0,0,14">
+            <DockPanel LastChildFill="False">
+                <CheckBox x:Name="RestartExplorerCheck" Content="Restart Explorer after applying" Foreground="#D1D5DB"
+                          VerticalAlignment="Center" IsChecked="True" Margin="0,0,18,0"/>
+                <Button Content="Pick Wallpaper..." Click="PickWallpaper_Click" Padding="12,6" Margin="0,0,10,0"/>
+                <TextBlock x:Name="WallpaperLabel" Text="No wallpaper selected" Foreground="#9CA3AF"
+                           VerticalAlignment="Center" FontSize="12" MaxWidth="200" TextTrimming="CharacterEllipsis"/>
+                <Button DockPanel.Dock="Right" Content="Restore Stock Windows" Background="#7F1D1D" BorderBrush="#991B1B"
+                        Click="RestoreStock_Click" Padding="12,6"/>
+            </DockPanel>
+        </Border>
+
+        <!-- Log Output -->
+        <Border Grid.Row="3" Background="#0F1014" BorderBrush="#2A2D37" BorderThickness="1" CornerRadius="10" Padding="12">
+            <TextBox x:Name="LogBox"
+                     Height="86"
+                     Background="Transparent"
+                     Foreground="#A7F3D0"
+                     BorderThickness="0"
+                     IsReadOnly="True"
+                     TextWrapping="Wrap"
+                     VerticalScrollBarVisibility="Auto"
+                     FontFamily="Consolas"
+                     FontSize="12"
+                     Text="Ready. Choose a profile above to back up your current settings and apply."/>
+        </Border>
+    </Grid>
+</Window>
